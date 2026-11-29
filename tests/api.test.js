@@ -57,29 +57,29 @@ describe("GramRide Backend API", () => {
     const all = await request("/api/trips");
     assert.equal(all.status, 200);
     assert.equal(Array.isArray(all.body), true);
-    assert.equal(all.body.length, 5);
+    assert.equal(all.body.length, 13);
     assert.equal(all.body[0].id, "t1");
     assert.equal(all.body[3].returnTrip, true);
 
-    // Matches frontend behavior: from=Kothapeta matches t1 (from) & t3 (via) when to=Amalapuram
+    // Matches frontend behavior: from=Kothapeta matches t1, t6, t13 (from) & t3 (via) when to=Amalapuram
     const corridor = await request("/api/trips?from=Kothapeta&to=Amalapuram");
     assert.equal(corridor.status, 200);
     assert.deepEqual(
       corridor.body.map((t) => t.id),
-      ["t1", "t3"],
+      ["t1", "t3", "t6", "t13"],
     );
 
     const cargoOnly = await request("/api/trips?kind=Cargo");
     assert.equal(cargoOnly.status, 200);
     assert.deepEqual(
       cargoOnly.body.map((t) => t.id),
-      ["t3"],
+      ["t3", "t6", "t8", "t12"],
     );
 
     // Works via AppDeploy app prefix too
     const prefixed = await request("/app/gramride-sswmff/api/trips");
     assert.equal(prefixed.status, 200);
-    assert.equal(prefixed.body.length, 5);
+    assert.equal(prefixed.body.length, 13);
   });
 
   it("creates, updates, and deletes trips with validation", async () => {
@@ -258,7 +258,7 @@ describe("GramRide Backend API", () => {
 
     const stats = await request("/api/stats");
     assert.equal(stats.status, 200);
-    assert.equal(stats.body.tripsListed, 5);
+    assert.equal(stats.body.tripsListed, 13);
     assert.equal(stats.body.bookingsReceived, 1);
     assert.equal(stats.body.potentialPooledEarnings, 40);
     assert.equal(stats.body.totalReports, 1);
