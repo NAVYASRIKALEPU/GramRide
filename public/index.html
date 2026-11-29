@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GramRide — Rural rides, together</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand" aria-label="GramRide Home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>GramRide</strong>
+            <small>Rural rides, together</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <button type="button" class="nav-tab active" data-tab="Passenger">Find a ride</button>
+          <button type="button" class="nav-tab" data-tab="Driver">For drivers</button>
+          <button type="button" class="nav-tab" data-tab="Helpdesk">Village helpdesk</button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="langToggleBtn" class="btn-pill">తెలుగు</button>
+          <button type="button" id="helpBtn" class="btn-pill">? Help</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">COMMUNITY-POWERED MOBILITY</span>
+            <h1 id="heroTitle">Your village. Your way forward.</h1>
+            <p id="heroSubtitle" class="hero-sub">
+              Affordable shared rides and smarter farm transport, powered by your local community.
+            </p>
+            <div class="hero-kpis">
+              <div class="hero-kpi">
+                <strong>40–50%</strong>
+                <span>Potential fare savings</span>
+              </div>
+              <div class="hero-kpi">
+                <strong>Local</strong>
+                <span>Verified operators</span>
+              </div>
+              <div class="hero-kpi">
+                <strong>One network</strong>
+                <span>Rides + farm cargo</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="visual-card">
+              <span class="float-pill pill-top">Village pickup</span>
+              <svg viewBox="0 0 280 170" class="auto-svg" fill="none">
+                <ellipse cx="140" cy="148" rx="108" ry="12" fill="#d9e6d5" />
+                <path d="M58 118 L72 62 C76 50 86 44 102 44 H178 C196 44 210 56 214 76 L222 118 Z" fill="#1e5631" />
+                <path d="M84 56 H146 V92 H76 Z" fill="#f3f8f1" />
+                <path d="M156 56 H188 C196 56 202 64 205 92 H156 Z" fill="#dff0dc" />
+                <rect x="64" y="102" width="154" height="22" rx="8" fill="#f4b942" />
+                <circle cx="92" cy="134" r="18" fill="#1b2a20" />
+                <circle cx="92" cy="134" r="8" fill="#e6efe4" />
+                <circle cx="196" cy="134" r="18" fill="#1b2a20" />
+                <circle cx="196" cy="134" r="8" fill="#e6efe4" />
+                <circle cx="223" cy="108" r="5" fill="#fff2b2" />
+              </svg>
+              <span class="float-pill pill-bottom">Share the fare</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div id="noticeBanner" class="notice-banner hidden" role="status">
+          <span id="noticeText"></span>
+          <button type="button" id="noticeClose" class="icon-close" aria-label="Dismiss message">×</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: FIND A RIDE -->
+      <section id="tab-Passenger" class="tab-panel active">
+        <div class="container workspace-grid">
+          <div class="workspace-main">
+            <div class="card planner-card">
+              <div class="card-header-row">
+                <div>
+                  <span class="section-label">PLAN YOUR JOURNEY</span>
+                  <h2>Where do you need to go?</h2>
+                </div>
+                <span class="date-badge" id="plannerDateBadge">Corridor · Live DB</span>
+              </div>
+
+              <form id="searchForm" class="planner-form">
+                <div class="field-group">
+                  <label for="fromSelect">FROM / PICKUP VILLAGE</label>
+                  <select id="fromSelect">
+                    <option value="Any village">Any village</option>
+                    <option value="Kothapeta">Kothapeta</option>
+                    <option value="Mummidivaram">Mummidivaram</option>
+                    <option value="Ainavilli">Ainavilli</option>
+                    <option value="Razole">Razole</option>
+                  </select>
+                </div>
+
+                <button type="button" id="swapBtn" class="swap-btn" title="Swap pickup and destination" aria-label="Swap route">⇅</button>
+
+                <div class="field-group">
+                  <label for="toSelect">TO / DESTINATION</label>
+                  <select id="toSelect">
+                    <option value="Any destination">Any destination</option>
+                    <option value="Amalapuram">Amalapuram</option>
+                    <option value="Ravulapalem">Ravulapalem</option>
+                    <option value="Amalapuram Mandi">Amalapuram Mandi</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="dateInput">TRAVEL DATE</label>
+                  <input type="date" id="dateInput" value="" />
+                </div>
+
+                <div class="field-actions">
+                  <button type="submit" class="btn-primary">Find trips</button>
+                  <button type="button" id="resetFilterBtn" class="btn-secondary">Show all</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="trips-header">
+              <div>
+                <h3>Available trips <span id="tripCountPill" class="count-pill">0</span></h3>
+                <p class="muted">Shared rides and cargo space near your route</p>
+              </div>
+              <div class="filter-inline">
+                <label for="kindFilter" class="sr-only">Filter trip type</label>
+                <select id="kindFilter">
+                  <option value="All">All</option>
+                  <option value="Ride">Ride</option>
+                  <option value="Cargo">Cargo</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="tripList" class="trip-list"></div>
+          </div>
+
+          <aside class="workspace-aside">
+            <div class="card aside-card">
+              <span class="section-label">FARE TRANSPARENCY</span>
+              <h3>Know your fare before you ride.</h3>
+              <div class="fare-box">
+                <span class="muted">Illustrative shared fare</span>
+                <strong>₹25–₹40</strong>
+                <small>Village → Mandal town · Community-agreed pricing</small>
+              </div>
+            </div>
+
+            <div class="card aside-card">
+              <h3>Need a little help?</h3>
+              <p class="muted">
+                Visit your Grama Sachivalayam. A village volunteer can book a seat for you.
+              </p>
+              <button type="button" class="btn-secondary full-width" data-goto-tab="Helpdesk">
+                Open assisted booking
+              </button>
+            </div>
+
+            <div class="card aside-card">
+              <span class="section-label">LOCAL IMPACT</span>
+              <ul class="impact-list">
+                <li><span>More filled seats</span><strong>↓ Empty trips</strong></li>
+                <li><span>Shared transport</span><strong>↑ Driver income</strong></li>
+                <li><span>Farm produce</span><strong>Faster to market</strong></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: FOR DRIVERS -->
+      <section id="tab-Driver" class="tab-panel">
+        <div class="container">
+          <div class="section-top-bar">
+            <div>
+              <span class="section-label">OPERATOR SPACE</span>
+              <h2>Make every trip count.</h2>
+              <p class="muted">List your route, fill empty seats and earn from return journeys.</p>
+            </div>
+            <button type="button" id="openPostTripBtn" class="btn-primary">+ Post a trip</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <span class="muted">Trips listed</span>
+              <strong id="statTripsListed">0</strong>
+              <small>This community network</small>
+            </div>
+            <div class="card kpi-card">
+              <span class="muted">Bookings received</span>
+              <strong id="statBookingsReceived">0</strong>
+              <small>Confirmed bookings</small>
+            </div>
+            <div class="card kpi-card">
+              <span class="muted">Potential pooled earnings</span>
+              <strong id="statPooledEarnings">₹0</strong>
+              <small>Live SQLite ledger</small>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row">
+              <h3>Your Listed Trips</h3>
+              <span class="muted" id="driverCapacitySummary"></span>
+            </div>
+            <div id="driverTripList" class="driver-trip-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: VILLAGE HELPDESK -->
+      <section id="tab-Helpdesk" class="tab-panel">
+        <div class="container">
+          <div class="section-top-bar">
+            <div>
+              <span class="section-label">GRAM SACHIVALAYAM / PANCHAYAT</span>
+              <h2>Assisted village booking.</h2>
+              <p class="muted">Help seniors and residents without smartphones reserve a shared ride.</p>
+            </div>
+            <span class="helpdesk-badge">Helpdesk mode</span>
+          </div>
+
+          <div class="helpdesk-grid">
+            <div class="card">
+              <h3>Book for a resident</h3>
+              <p class="muted">Select an active trip to reserve a seat or cargo slot.</p>
+              <div id="helpdeskTripList" class="helpdesk-trip-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header-row">
+                <h3>Booking register</h3>
+                <span class="count-pill" id="bookingCountPill">0</span>
+              </div>
+              <div id="bookingRegisterList" class="booking-register-list"></div>
+            </div>
+          </div>
+
+          <div class="helpdesk-grid reports-row">
+            <div class="card">
+              <h3>Report an issue</h3>
+              <p class="muted">Log overcharging, overcrowding, or delays directly into the helpdesk register.</p>
+              <form id="reportForm" class="stack-form">
+                <div class="field-group">
+                  <label for="reportIssueType">ISSUE TYPE</label>
+                  <select id="reportIssueType" required>
+                    <option value="">Choose issue type</option>
+                    <option value="Overcharging">Overcharging</option>
+                    <option value="Overcrowding / unsafe travel">Overcrowding / unsafe travel</option>
+                    <option value="Driver delay / no-show">Driver delay / no-show</option>
+                    <option value="Other safety concern">Other safety concern</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="reportTripSelect">RELATED TRIP (OPTIONAL)</label>
+                  <select id="reportTripSelect">
+                    <option value="">General / Not trip-specific</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="reportReporter">VOLUNTEER / RESIDENT NAME</label>
+                  <input type="text" id="reportReporter" placeholder="Optional name" />
+                </div>
+                <div class="field-group">
+                  <label for="reportDetails">DETAILS</label>
+                  <textarea id="reportDetails" rows="2" placeholder="Describe what happened..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Submit report</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header-row">
+                <h3>Logged Issue Reports</h3>
+                <span class="count-pill" id="reportCountPill">0</span>
+              </div>
+              <div id="reportList" class="report-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-banner">
+        <div class="container cta-inner">
+          <div>
+            <h2>Better connected villages start together.</h2>
+            <p>Share a seat. Support a farmer. Strengthen your community.</p>
+          </div>
+          <button type="button" class="btn-cta-light" data-goto-tab="Driver">Become an operator</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        GramRide · Community-first rural mobility · Connected local SQLite API · Built for villages, with villages.
+      </div>
+    </footer>
+
+    <!-- BOOKING MODAL -->
+    <div id="bookingModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <span class="section-label">CONFIRM YOUR BOOKING</span>
+            <h3 id="bookingModalTitle">Route</h3>
+          </div>
+          <button type="button" class="icon-close" data-close-modal="bookingModal" aria-label="Close modal">×</button>
+        </div>
+
+        <div class="modal-summary" id="bookingSummary"></div>
+
+        <form id="bookingForm" class="stack-form">
+          <div class="field-group">
+            <label for="passengerName">Your name</label>
+            <input type="text" id="passengerName" placeholder="Enter passenger name" required />
+          </div>
+          <div class="field-group">
+            <label for="bookingQty" id="bookingQtyLabel">Number of seats</label>
+            <input type="number" id="bookingQty" min="1" value="1" required />
+          </div>
+          <div class="total-bar">
+            <span>Total to pay</span>
+            <strong id="bookingTotal">₹0</strong>
+          </div>
+          <button type="submit" class="btn-primary full-width">Confirm booking ✓</button>
+          <p class="modal-note">Persists live to SQLite and updates trip availability immediately.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- POST TRIP MODAL -->
+    <div id="postTripModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="postTripModalTitle">
+      <div class="modal-card modal-wide">
+        <div class="modal-head">
+          <div>
+            <span class="section-label">NEW LISTING</span>
+            <h3 id="postTripModalTitle">Post a community trip</h3>
+          </div>
+          <button type="button" class="icon-close" data-close-modal="postTripModal" aria-label="Close modal">×</button>
+        </div>
+
+        <form id="postTripForm" class="trip-modal-grid">
+          <div class="field-group">
+            <label for="tripDriver">Driver / operator name</label>
+            <input type="text" id="tripDriver" placeholder="Your name" required />
+          </div>
+          <div class="field-group">
+            <label for="tripVehicle">Vehicle</label>
+            <select id="tripVehicle">
+              <option value="Auto">Auto</option>
+              <option value="Tractor">Tractor</option>
+              <option value="School Van">School Van</option>
+              <option value="E-auto">E-auto</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="tripKind">Trip type</label>
+            <select id="tripKind">
+              <option value="Ride">Ride</option>
+              <option value="Cargo">Cargo</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="tripFrom">Pickup village</label>
+            <input type="text" id="tripFrom" value="Kothapeta" required />
+          </div>
+          <div class="field-group">
+            <label for="tripTo">Destination</label>
+            <input type="text" id="tripTo" value="Amalapuram" required />
+          </div>
+          <div class="field-group">
+            <label for="tripVia">Via (optional)</label>
+            <input type="text" id="tripVia" placeholder="Intermediate village" />
+          </div>
+          <div class="field-group">
+            <label for="tripDate">Date</label>
+            <input type="date" id="tripDate" value="2026-11-20" required />
+          </div>
+          <div class="field-group">
+            <label for="tripTime">Departure time</label>
+            <input type="text" id="tripTime" value="07:30 AM" required />
+          </div>
+          <div class="field-group">
+            <label for="tripSeats">Available seats</label>
+            <input type="number" id="tripSeats" min="0" value="3" required />
+          </div>
+          <div class="field-group">
+            <label for="tripPrice">Fare per seat / slot (₹)</label>
+            <input type="number" id="tripPrice" min="1" value="35" required />
+          </div>
+          <div class="field-group">
+            <label for="tripCargo">Available cargo slots</label>
+            <input type="number" id="tripCargo" min="0" value="1" required />
+          </div>
+          <div class="field-group checkbox-group">
+            <label>
+              <input type="checkbox" id="tripReturn" />
+              Mark as return trip
+            </label>
+          </div>
+          <div class="full-span">
+            <button type="submit" class="btn-primary full-width">Publish trip</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

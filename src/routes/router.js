@@ -25,6 +25,7 @@ import {
   sendJson,
   sendNoContent,
 } from "../utils/http.js";
+import { tryServeStatic } from "../utils/static.js";
 import {
   validateCreateBooking,
   validateCreateReport,
@@ -83,8 +84,7 @@ export function createRequestHandler({ db, config }) {
       }
 
       if (
-        (pathname === "/" ||
-          pathname === "/api" ||
+        (pathname === "/api" ||
           pathname === "/health" ||
           pathname === "/api/health") &&
         method === "GET"
@@ -207,6 +207,10 @@ export function createRequestHandler({ db, config }) {
       // Stats
       if (pathname === "/api/stats" && method === "GET") {
         sendJson(res, 200, getNetworkStats(db));
+        return;
+      }
+
+      if (method === "GET" && tryServeStatic(pathname, res)) {
         return;
       }
 

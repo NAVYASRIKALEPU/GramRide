@@ -264,4 +264,23 @@ describe("GramRide Backend API", () => {
     assert.equal(stats.body.totalReports, 1);
     assert.equal(stats.body.openReports, 0);
   });
+
+  it("serves connected frontend HTML and static assets safely", async () => {
+    const home = await fetch(`${baseUrl}/`);
+    assert.equal(home.status, 200);
+    assert.match(home.headers.get("content-type") || "", /text\/html/);
+    const html = await home.text();
+    assert.match(html, /GramRide/);
+
+    const js = await fetch(`${baseUrl}/app.js`);
+    assert.equal(js.status, 200);
+    assert.match(js.headers.get("content-type") || "", /javascript/);
+
+    const css = await fetch(`${baseUrl}/styles.css`);
+    assert.equal(css.status, 200);
+    assert.match(css.headers.get("content-type") || "", /text\/css/);
+
+    const traversal = await fetch(`${baseUrl}/../package.json`);
+    assert.equal(traversal.status, 404);
+  });
 });
