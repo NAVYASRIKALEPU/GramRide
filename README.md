@@ -59,3 +59,11 @@ All `/api/...` routes are also exposed under `/app/gramride-sswmff/api/...` (plu
 - `POST /api/reports` — Submit a safety/service report (`issueType`: `Overcharging`, `Overcrowding / unsafe travel`, `Driver delay / no-show`, `Other safety concern`). Returns `201` with `{ report }`.
 - `GET /api/reports/:id` — Fetch a single report (`{ report }`).
 - `PATCH /api/reports/:id` — Update report `status` (`Open` | `Reviewed` | `Resolved`) or `details`.
+
+## Deployment
+
+This repository includes [Dockerfile](Dockerfile), [.nvmrc](.nvmrc), and [render.yaml](render.yaml) pre-configured for Node 24 (`node:sqlite`).
+
+- **One-click Render deploy**: `https://render.com/deploy?repo=https://github.com/korasikhapraveena5-sys/Gram-Ride`
+- For persistent SQLite storage across restarts in production, attach a persistent disk on your host (e.g. at `/app/data`) and point `DB_PATH` to `/app/data/gramride.db`.
+

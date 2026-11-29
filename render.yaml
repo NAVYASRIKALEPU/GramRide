@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: gramride-backend
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "4000"
+      - key: DB_PATH
+        value: /app/data/gramride.db
+      - key: CORS_ORIGIN
+        value: https://gramride-sswmff.v2.appdeploy.ai
+      - key: SEED_ON_EMPTY
+        value: "true"
